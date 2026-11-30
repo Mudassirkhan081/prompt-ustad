@@ -61,7 +61,7 @@
   panel.className = 'pu-analytics-consent';
   panel.setAttribute('aria-labelledby', 'pu-analytics-title');
   panel.hidden = true;
-  panel.innerHTML = '<h2 id="pu-analytics-title">Optional analytics</h2><p>May we use Google Analytics to understand visits and improve Prompt Ustad? Prompt text and study questions are not included. The tool works either way.</p><p class="pu-analytics-detail" lang="ur-Latn">Analytics optional hai. Mana karne par bhi tool free chalta rahega.</p><div class="pu-analytics-actions"><button type="button" data-choice="denied">Continue without</button><button type="button" data-choice="accepted">Allow analytics</button></div><a href="/prompt-ustad/privacy.html">Privacy details</a>';
+  panel.innerHTML = '<h2 id="pu-analytics-title">Optional analytics</h2><p>May we use Google Analytics to understand visits and improve Prompt Engine? Prompt text and study questions are not included. The tool works either way.</p><p class="pu-analytics-detail" lang="ur-Latn">Analytics optional hai. Mana karne par bhi tool free chalta rahega.</p><div class="pu-analytics-actions"><button type="button" data-choice="denied">Continue without</button><button type="button" data-choice="accepted">Allow analytics</button></div><a href="/prompt-ustad/privacy.html">Privacy details</a>';
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'pu-analytics-settings';
@@ -69,7 +69,7 @@
   settings.setAttribute('aria-controls', panel.id);
   settings.setAttribute('aria-expanded', 'false');
   document.body.append(panel);
-  (document.querySelector('footer') || document.body).append(settings);
+  (document.querySelector('.developer-credit nav') || document.querySelector('footer') || document.body).append(settings);
   function show() {
     panel.hidden = false;
     settings.setAttribute('aria-expanded', 'true');

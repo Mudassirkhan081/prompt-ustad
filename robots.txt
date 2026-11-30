@@ -1,3 +1,4 @@
 User-agent: *
-Allow: /prompt-ustad/
+Allow: /
+
 Sitemap: https://mudassirkhan081.github.io/prompt-ustad/sitemap.xml

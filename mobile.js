@@ -8,9 +8,15 @@ generate.before(generateHome);copy.before(copyHome);
 const brand=document.querySelector('.brand'),history=document.querySelector('.recent-section');
 const brandHome=document.createComment('brand desktop position'),historyHome=document.createComment('history desktop position');
 brand.before(brandHome);history.before(historyHome);
+// Native disclosure adapted from HyperUI application/accordions/1.html.
+const historyDisclosure=document.createElement('details');
+historyDisclosure.className='mobile-history';
+const historySummary=document.createElement('summary');
+window.PromptUI.text(historySummary,'Recent prompts');
+historyDisclosure.append(historySummary);
 function layout(){
- if(media.matches){dock.append(generate,copy);document.querySelector('.topbar').prepend(brand);document.querySelector('.intro').after(history);}
- else{generateHome.after(generate);copyHome.after(copy);brandHome.after(brand);historyHome.after(history);}
+ if(media.matches){dock.append(generate,copy);document.querySelector('.topbar').prepend(brand);document.querySelector('.intro').after(historyDisclosure);historyDisclosure.append(history);window.PromptUI.text(historySummary,'Recent prompts');}
+ else{generateHome.after(generate);copyHome.after(copy);brandHome.after(brand);historyHome.after(history);historyDisclosure.remove();}
 }
 media.addEventListener('change',layout);layout();
 function revealPanel(event){
